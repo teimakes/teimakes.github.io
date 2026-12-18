@@ -1,0 +1,58 @@
+[1] careful policy, empty memory
+   1 get_order(A-17) -> {'items': [['SKU-101', 2], ['SKU-404', 1], ['SKU-230', 3]]}
+   2 get_price(SKU-101) -> {'price': 12000}
+   3 get_price(SKU-404) -> {'error': 'unknown sku: SKU-404'}
+   4 find_replacement(SKU-404) -> {'replacement': 'SKU-405'}
+   5 get_price(SKU-405) -> {'price': 30000}
+   6 get_price(SKU-230) -> {'price': 4500}
+   7 calc(2*12000+1*30000+3*4500) -> {'value': 67500}
+   8 finish(answer=67500, evidence=['r7'])
+  => done, answer=67500, steps=8
+  facts kept: {'replacement:SKU-404': 'SKU-405'}
+[2] same policy, second order, memory kept from [1]
+   1 get_order(B-03) -> {'items': [['SKU-404', 2], ['SKU-230', 1]]}
+   2 get_price(SKU-405) -> {'price': 30000}
+   3 get_price(SKU-230) -> {'price': 4500}
+   4 calc(2*30000+1*4500) -> {'value': 64500}
+   5 finish(answer=64500, evidence=['r4'])
+  => done, answer=64500, steps=5
+[3] same policy, second order, empty memory
+   1 get_order(B-03) -> {'items': [['SKU-404', 2], ['SKU-230', 1]]}
+   2 get_price(SKU-404) -> {'error': 'unknown sku: SKU-404'}
+   3 find_replacement(SKU-404) -> {'replacement': 'SKU-405'}
+   4 get_price(SKU-405) -> {'price': 30000}
+   5 get_price(SKU-230) -> {'price': 4500}
+   6 calc(2*30000+1*4500) -> {'value': 64500}
+   7 finish(answer=64500, evidence=['r6'])
+  => done, answer=64500, steps=7
+[4] looping policy
+   1 get_order(A-17) -> {'items': [['SKU-101', 2], ['SKU-404', 1], ['SKU-230', 3]]}
+   2 get_price(SKU-404) -> {'error': 'unknown sku: SKU-404'}
+   3 get_price(SKU-404) -> {'error': 'unknown sku: SKU-404'}
+   4 get_price(SKU-404) refused: failed 2 times already
+  => loop_detected, answer=None, steps=3
+[5] inventing policy
+   1 get_order(A-17) -> {'items': [['SKU-101', 2], ['SKU-404', 1], ['SKU-230', 3]]}
+   2 get_price(SKU-101) -> {'price': 12000}
+   3 finish rejected: answer 66000 is not the value of a cited calc result
+   4 finish rejected: unknown evidence id: r9
+  => finish_rejected, answer=None, steps=4
+[6] sprawling policy
+  plan has 40 items, kept the first 10
+   1 get_price(SKU-100) -> {'error': 'unknown sku: SKU-100'}
+   2 get_price(SKU-101) -> {'price': 12000}
+   3 get_price(SKU-102) -> {'error': 'unknown sku: SKU-102'}
+   4 get_price(SKU-103) -> {'error': 'unknown sku: SKU-103'}
+   5 get_price(SKU-104) -> {'error': 'unknown sku: SKU-104'}
+   6 get_price(SKU-105) -> {'error': 'unknown sku: SKU-105'}
+   7 get_price(SKU-106) -> {'error': 'unknown sku: SKU-106'}
+   8 get_price(SKU-107) -> {'error': 'unknown sku: SKU-107'}
+   9 get_price(SKU-108) -> {'error': 'unknown sku: SKU-108'}
+  10 get_price(SKU-109) -> {'error': 'unknown sku: SKU-109'}
+  11 get_price(SKU-110) -> {'error': 'unknown sku: SKU-110'}
+  12 get_price(SKU-111) -> {'error': 'unknown sku: SKU-111'}
+  => budget_exhausted, answer=None, steps=12
+episodes after [1] and [2]:
+  {'task': 'order A-17 total', 'status': 'done', 'steps': 8, 'tools': ['calc', 'find_replacement', 'get_order', 'get_price']}
+  {'task': 'order B-03 total', 'status': 'done', 'steps': 5, 'tools': ['calc', 'get_order', 'get_price']}
+all checks passed

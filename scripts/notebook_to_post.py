@@ -142,13 +142,16 @@ def front_matter(meta):
         tags = [str(t) for t in tags]
     else:
         tags = [str(tags)]
-    return {
+    fm = {
         "layout": "../../layouts/Post.astro",
         "title": str(meta["title"]),
         "description": str(meta["description"]),
         "date": str(meta["date"]),
         "tags": tags,
     }
+    if meta.get("updatedDate"):
+        fm["updatedDate"] = str(meta["updatedDate"])
+    return fm
 
 
 def main():

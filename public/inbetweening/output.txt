@@ -1,0 +1,14 @@
+PSNR in dB against the true middle drawing (higher is closer).
+est. shift = median horizontal flow inside the character of key 1, in pixels.
+shift      fill  crossfade  flow warp  est. shift
+    4      flat      22.48      35.44         4.0
+    4  textured      23.01      36.64         4.0
+    8      flat      19.64      25.76         8.0
+    8  textured      19.83      29.18         8.0
+   16      flat      18.21      24.06        15.1
+   16  textured      17.97      23.70        16.0
+   32      flat      17.03      19.77        25.9
+   32  textured      16.46      20.70        32.0
+   64      flat      15.70      14.56       -40.0
+   64  textured      14.68      13.09       -42.4
+wrote metrics.json and comparison.png
